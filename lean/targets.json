@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071128-90E0-EvertJuryMcCulloughMaxChoiKrausRank",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, show that the maximum Choi–Kraus rank is $n^3$ in each of these two classes of jointly completely positive complex bilinear products $\\Phi\\colon M_n(\\mathbb{C})\\times M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$.\n\n1. Products admitting a left unit.\n2. Products admitting a two-sided unit.\n\nIn each class, prove that every product has Choi–Kraus rank at most $n^3$ and that some product has Choi–Kraus rank exactly $n^3$.",
+          "title": "Maximum Choi–Kraus rank of jointly completely positive matrix products with units (Evert–Jury–McCullough, Question 1)",
+          "value": "Theorem 2.1 bounds the number of coefficients by the dimension of their matrix space. The question asks whether either unit condition lowers this bound and whether it can be attained in every positive dimension."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，以下两类联合完全正的复双线性矩阵乘积 $\\Phi\\colon M_n(\\mathbb{C})\\times M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$ 的最大 Choi–Kraus 秩均为 $n^3$。\n\n1. 存在左单位元的乘积。\n2. 存在双侧单位元的乘积。\n\n对每一类，都需证明任意乘积的 Choi–Kraus 秩至多为 $n^3$，且存在乘积的 Choi–Kraus 秩恰为 $n^3$。",
+          "title": "有单位元的联合完全正矩阵乘积的最大 Choi–Kraus 秩（Evert–Jury–McCullough 问题 1）",
+          "value": "定理 2.1 以系数矩阵空间的维数给出上界。问题考察左单位元或双侧单位元条件是否会降低这一上界，以及能否在每个正维数达到上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric Evert",
+          "Michael T. Jury",
+          "Scott McCullough"
+        ],
+        "locator": "§5.3, Question 1, both clauses, printed p. 22 (PDF p. 22).",
+        "path": "README.md",
+        "prior_credit": "Evert, Jury and McCullough posed both clauses. Their Theorem 2.1(iii) gives the general upper bound, and Example 5.10 gives a weighted Schur product with a two-sided unit. The cited TrureTuring theorem proves sharpness in both classes for every positive dimension by attaining the bound with a two-sided unit.",
+        "revision": "3692ab953aed8aef136cb65ca84cccc03bcdcdeb",
+        "sha256": "72a31dbe329495d4fd11ce06fd57780f9c7b664be448759a269a5f072cfa2946"
+      },
+      "state": "preparing",
+      "target_digest": "9d928724b3328d375b76bbf26cb7179300e08e5a88e7412ae0bedd76c7931625"
+    }
+  }
 }
