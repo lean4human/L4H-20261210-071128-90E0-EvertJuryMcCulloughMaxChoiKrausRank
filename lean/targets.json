@@ -24,6 +24,30 @@
           "value": "定理 2.1 以系数矩阵空间的维数给出上界。问题考察左单位元或双侧单位元条件是否会降低这一上界，以及能否在每个正维数达到上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n = 1 and excludes n = 0. The joint positivity test includes ell = 1. A length-zero Kraus family is empty, and the infimum of no lengths is top outside representable products.",
+        "correspondence": {
+          "conclusion": "The frozen positive claim requires the upper bound n cubed and an exact attaining rank in each of the two classes for every positive dimension.",
+          "correspondence": "The English publication fields are reproduced in the frozen manuscript. The Chinese fields give the same four obligations and the same quantified definitions. The Lean proposition encodes each required upper bound and witness.",
+          "definitions": "The Introduction and §5.3 give the square complex bilinear setting. Equation (2.1), Theorem 2.1(iii) and Remark 2.2 fix amplification, coefficient shape and order, and minimum Kraus length.",
+          "hypotheses": "The size and each tested amplification level range over positive integers. Each amplification tests two independently chosen positive semidefinite inputs. Unit matrices range over all complex matrices of the fixed size.",
+          "reviewer": "site-review-jh677NSdfNtdsCkUXUnvuJcOoAFRS-p4zR3JbX0h3e4",
+          "scope": "Question 1 remains an original open question registration. Remark 4.4 on maximum pairs is a separate question. The paper supplies a bound and a weighted Schur example, and TrureTuring supplies the exact maxima.",
+          "source_statement": "Both sentences of §5.3 Question 1 on p. 22 ask for maxima. The first class admits a left unit and the second admits a common two-sided unit."
+        },
+        "dependencies": "Theorem 2.1(iii) and Remark 2.2 give the finite-length interpretation and general upper bound. The frozen Lean file imports Mathlib. The proof attachment separately imports the fixed TrureTuring declaration.",
+        "domains": "The scalar field is complex, matrix input and output dimensions coincide, and unit testing ranges over the entire matrix space. Kraus lengths are natural numbers embedded in extended naturals.",
+        "evidence": {
+          "audit_sha256": "9541ce3a16d5a9babc0acf8e14e06658db84984cb863f65d01b509cf1154f93e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f1cc8acf9db7c7d472a81649bc6f6cddd9b28c2cf8c3f7f96779011ada89936"
+        },
+        "nonvacuity": "A common-unit product works in both classes. The fixed upstream result contains an attaining product at each positive size, including scalar multiplication for n = 1.",
+        "preparer": "site-publication-3692ab953aed8aef136cb65ca84cccc03bcdcdeb",
+        "reviewer": "site-review-jh677NSdfNtdsCkUXUnvuJcOoAFRS-p4zR3JbX0h3e4",
+        "source_sha256": "72a31dbe329495d4fd11ce06fd57780f9c7b664be448759a269a5f072cfa2946",
+        "target_digest": "9d928724b3328d375b76bbf26cb7179300e08e5a88e7412ae0bedd76c7931625"
+      },
       "source": {
         "authors": [
           "Eric Evert",
@@ -36,7 +60,7 @@
         "revision": "3692ab953aed8aef136cb65ca84cccc03bcdcdeb",
         "sha256": "72a31dbe329495d4fd11ce06fd57780f9c7b664be448759a269a5f072cfa2946"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d928724b3328d375b76bbf26cb7179300e08e5a88e7412ae0bedd76c7931625"
     }
   }

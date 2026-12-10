@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is outside the question. Dimension one is included and has nonzero matrices and an ordinary scalar multiplication product.",
+      "clause": "positive-square-domain",
+      "conclusion": "The following conjunction compares the two maxima with n cubed for that same n and square complex matrix space.",
+      "definitions": "The curried complex linear maps in ejmMatrixProduct encode complex bilinearity on two inputs. At m = n the two inputs and output are square matrices of the same size.",
+      "dependencies": "The Introduction supplies the complex bilinear matrix product and §5.3 fixes the output dimension to be the input dimension.",
+      "hypotheses": "The guard 1 ≤ n is the dimension assumption. Individual products must meet joint complete positivity and the unit condition of their class.",
+      "nonvacuity": "The one-dimensional complex product has a common unit, and the frozen conjunction calls for an attainer at every positive size.",
+      "quantifiers": "A universal quantifier fixes every natural number n with 1 ≤ n before either class of products is considered.",
+      "scope_and_credit": "The authors frame Question 1 in §5.3 for square products. The fixed TrureTuring claim uses that same specialization of the rectangular theory.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first level ell = 1 recovers positivity preservation. All larger levels are required by Eq. (2.1).",
+      "clause": "joint-amplification",
+      "conclusion": "The matrix of outputs Phi(A_ij,B_st) is positive semidefinite at every tested level and for every input pair.",
+      "definitions": "The flattened output has row blocks indexed by (i,s) and column blocks by (j,t), with inner indices for the output matrix entry.",
+      "dependencies": "Mathlib PosSemidef supplies the ordinary complex matrix predicate. ejmBlock extracts the blocks before ejmJointAmplification applies the product.",
+      "hypotheses": "Both flattened input matrices are positive semidefinite, and each is of type M_ell(M_n(C)).",
+      "nonvacuity": "Zero and identity matrices give eligible inputs, and a positive level and positive dimension provide nonempty indexing types.",
+      "quantifiers": "Each positive level ell is quantified first, followed by every independent choice of two positive semidefinite block matrices at that level.",
+      "scope_and_credit": "Equation (2.1) belongs to the paper. The frozen definition uses the scalar-entry form of that all-level test in the square case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 is empty and yields the zero matrix sum. Every positive finite length is indexed by Fin N.",
+      "clause": "kraus-family",
+      "conclusion": "Pointwise equality is the sum of adjoint–Kronecker–coefficient sandwiches in the stated input order.",
+      "definitions": "Fin n × Fin n gives n squared coefficient rows, while Fin m gives m columns. Question 1 takes m = n.",
+      "dependencies": "Mathlib supplies Matrix.kronecker, conjugate transposition, matrix multiplication and the finite sum over Fin N.",
+      "hypotheses": "An admissible family must represent the bilinear product on the entire complex matrix domain for both inputs.",
+      "nonvacuity": "Theorem 2.1(iii) guarantees at least one finite family for jointly completely positive products. A unit in positive dimension forces the product to be nonzero.",
+      "quantifiers": "For a given N a single family V is selected before the universal quantification over both complex matrix inputs.",
+      "scope_and_credit": "The authors supply the representation in Theorem 2.1(iii). The frozen encoding uses the same order of tensor factors and specializes the coefficient width to n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum convention permits length zero for the zero product. The infimum of an empty set of lengths is top outside the representable class.",
+      "clause": "minimum-kraus-length",
+      "conclusion": "The definition returns the minimum number of coefficients, which is the Choi–Kraus rank of Remark 2.2.",
+      "definitions": "The infimum of the nonempty set of finite lengths is its least element because those lengths are natural numbers.",
+      "dependencies": "The comparison and equality in the target use the ordinary embedding of the natural number n cubed into extended naturals.",
+      "hypotheses": "Joint complete positivity gives a finite representation by Theorem 2.1(iii), so the infimum is finite on every eligible product.",
+      "nonvacuity": "The paper proves that the set of eligible lengths is nonempty for every jointly completely positive product in this review.",
+      "quantifiers": "The infimum ranges over precisely those extended naturals arising from a natural length N with a valid Kraus representation.",
+      "scope_and_credit": "Remark 2.2 attributes the rank to the least Kraus length and identifies it with ordinary Choi matrix rank. The target encodes minimum length directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the matrix 1 is a left unit of scalar multiplication. At any positive size the zero matrix cannot be a left unit of a bilinear product.",
+      "clause": "left-unit",
+      "conclusion": "Evaluation with L in the first input is the identity on the entire second input space.",
+      "definitions": "A left unit is a complex n by n matrix placed in the first input, returning the second input unchanged.",
+      "dependencies": "The target specializes ejmMatrixProduct to equal input and output sizes so that Phi L Y and Y have the same type.",
+      "hypotheses": "The full complex matrix space is available as the domain of L. All complex n by n matrices are used when testing Y.",
+      "nonvacuity": "The two-sided attainer in the fixed result supplies a left-unit witness by taking its first defining identity.",
+      "quantifiers": "For each product a matrix L is assumed or supplied existentially, and the same L must satisfy its identity for all Y.",
+      "scope_and_credit": "The opening definition of §5.3 supplies this left identity. Question 1 asks for the maximum under this identity alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common unit can be indefinite in higher dimension, as the weighted Schur example illustrates. Dimension one allows the scalar unit 1.",
+      "clause": "common-unit",
+      "conclusion": "Fixing the first or second input at T produces the identity map on the remaining input space.",
+      "definitions": "ejmIsUnit applies the left and right unit predicates to the identical matrix T and conjoins their assertions.",
+      "dependencies": "Both identities are typed in ejmMatrixProduct n n. The coded right identity fixes the second input and returns the first input.",
+      "hypotheses": "The same unrestricted complex matrix must serve in both input positions in the two unit tests.",
+      "nonvacuity": "The original Example 5.10 exhibits a common unit. The fixed upstream result supplies a common-unit product attaining the bound at each positive size.",
+      "quantifiers": "The target existentially selects a single matrix T, followed by the universal identities over all Y and all X.",
+      "scope_and_credit": "The authors define a unit in §5.3 as a left and right unit given by one matrix. The second clause of Question 1 uses that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 this requires rank at most one. A left unit rules out rank zero because the zero product cannot fix a nonzero matrix.",
+      "clause": "left-upper-bound",
+      "conclusion": "The universally quantified inequality places the Choi–Kraus rank at most n cubed in the left-unit class.",
+      "definitions": "The rank is the minimum finite Kraus length on the eligible products, compared with the extended-natural image of n cubed.",
+      "dependencies": "The general Kraus length bound m times n squared of Theorem 2.1(iii) specializes to n cubed when m = n.",
+      "hypotheses": "The two premises are joint complete positivity and the existence of a left unit in the full complex matrix space.",
+      "nonvacuity": "The matching attainment clause exhibits a member of the class at every positive dimension, independently of the upper bound.",
+      "quantifiers": "For each positive n and every product Phi of that size, joint complete positivity and the existence of a left unit trigger the bound.",
+      "scope_and_credit": "This is the upper bound for the first author question. Its general estimate is already present in Theorem 2.1(iii).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed result treats n = 1 by the scalar product and applies its higher-dimensional witness for every n at least two.",
+      "clause": "left-attainment",
+      "conclusion": "A product of Choi–Kraus rank exactly n cubed gives attainment of the bound in the left-unit class.",
+      "definitions": "The witness must have minimum Kraus length exactly n cubed as measured by ejmChoiKrausRank.",
+      "dependencies": "The fixed theorem takes the left identity of its two-sided witness, so the witness remains admissible in this class.",
+      "hypotheses": "The same witness product must be jointly completely positive and admit the stated left-unit identity.",
+      "nonvacuity": "The existence of a product with the required rank is explicit in the target, completing the maximum assertion at every size.",
+      "quantifiers": "For every positive n the target requires an existentially quantified product Phi and a left unit L of that dimension.",
+      "scope_and_credit": "The first author question seeks a maximum. The all-dimensional sharpness statement is supplied by the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one this specializes to a bound of one. Each higher positive dimension has the same quantified eligibility conditions.",
+      "clause": "two-sided-upper-bound",
+      "conclusion": "The Choi–Kraus rank of every eligible two-sided-unit product is at most n cubed.",
+      "definitions": "The bound compares the minimum admissible Kraus length with the natural cube of n embedded in extended naturals.",
+      "dependencies": "Theorem 2.1(iii) yields a general n cubed upper bound for square jointly completely positive products, hence also for this subclass.",
+      "hypotheses": "One complex matrix satisfying both unit identities serves as the existential witness for the unit assumption.",
+      "nonvacuity": "The paired attainment obligation provides a common-unit product for every positive n, so the bound has eligible products at all stated sizes.",
+      "quantifiers": "At each positive n, every jointly completely positive product Phi admitting a common unit must satisfy the displayed inequality.",
+      "scope_and_credit": "The opening definitions of §5.3 identify the second author question as the common-unit case. The source supplies the general estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar product gives the n = 1 case. The fixed higher-dimensional witness allows an unrestricted common unit.",
+      "clause": "two-sided-attainment",
+      "conclusion": "Exact equality of the minimum Kraus length to n cubed gives a maximum in the two-sided-unit class.",
+      "definitions": "The witness is a square complex bilinear product of least Kraus length n cubed, using one matrix for both unit identities.",
+      "dependencies": "The pinned result accepts precisely these hypotheses and returns this existential with equality as one conjunct of its claim.",
+      "hypotheses": "Joint complete positivity and the common-unit predicate hold simultaneously for the same witness product.",
+      "nonvacuity": "This existential conclusion supplies a product attaining the upper bound in each dimension, and its left identity also supplies the weaker class.",
+      "quantifiers": "For every positive n there must exist a product Phi and a single two-sided unit T in that dimension.",
+      "scope_and_credit": "Example 5.10 gives the authors’ weighted Schur common-unit example. The fixed TrureTuring result supplies full-rank attainment in every dimension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f1cc8acf9db7c7d472a81649bc6f6cddd9b28c2cf8c3f7f96779011ada89936",
+  "repository": "lean4human/L4H-20261210-071128-90E0-EvertJuryMcCulloughMaxChoiKrausRank",
+  "reviewer_operation": "site-review-jh677NSdfNtdsCkUXUnvuJcOoAFRS-p4zR3JbX0h3e4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two prompts in §5.3 Question 1 concern a left unit and a common two-sided unit in the square complex setting. Every positive n is quantified before both classes. Each class is represented by a universal rank bound and an existential product attaining that very bound, using the same amplification and minimum Kraus length as Eq. (2.1) and Remark 2.2. The unit identities in §5.3 are tested on the entire complex matrix space. The paper provides the general upper bound and a weighted Schur example. The sharp all-dimensional answer is separately attributed to the fixed TrureTuring result. Remark 4.4 concerns maximum causal pairs and has its own source coordinate.",
+  "source_digest": "72a31dbe329495d4fd11ce06fd57780f9c7b664be448759a269a5f072cfa2946",
+  "target_id": "proposition"
+}
