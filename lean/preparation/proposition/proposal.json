@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, show that the maximum Choi–Kraus rank is $n^3$ in each of these two classes of jointly completely positive complex bilinear products $\\Phi\\colon M_n(\\mathbb{C})\\times M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$.",
+      "id": "positive-square-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    ((∀ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A product $\\Phi$ is jointly completely positive if, for every positive integer $\\ell$ and every pair of positive semidefinite block matrices $A=[A_{ij}]$ and $B=[B_{st}]$ in $M_\\ell(M_n(\\mathbb{C}))$, the block matrix\n$$\n\\bigl[\\Phi(A_{ij},B_{st})\\bigr]_{(i,s),(j,t)}\n$$\nis positive semidefinite.",
+      "id": "joint-amplification",
+      "lean_fragment": "def ejmBlock {n ell : ℕ} (A : Matrix (Fin ell × Fin n) (Fin ell × Fin n) ℂ)\n    (i j : Fin ell) : ejmMatrix n :=\n  fun a b => A (i, a) (j, b)\n\ndef ejmJointAmplification {n m ell : ℕ} (Phi : ejmMatrixProduct n m)\n    (A B : Matrix (Fin ell × Fin n) (Fin ell × Fin n) ℂ) :\n    Matrix ((Fin ell × Fin ell) × Fin m) ((Fin ell × Fin ell) × Fin m) ℂ :=\n  fun x y => Phi (ejmBlock A x.1.1 y.1.1) (ejmBlock B x.1.2 y.1.2) x.2 y.2\n\ndef ejmIsJointlyCompletelyPositive {n m : ℕ} (Phi : ejmMatrixProduct n m) : Prop :=\n  ∀ ell : ℕ, 1 ≤ ell →\n    ∀ A B : Matrix (Fin ell × Fin n) (Fin ell × Fin n) ℂ,\n      A.PosSemidef → B.PosSemidef → (ejmJointAmplification Phi A B).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Choi–Kraus rank is the least nonnegative integer $N$ for which there are matrices $V_k\\in\\mathbb{C}^{n^2\\times n}$ with\n$$\n\\Phi(X,Y)=\\sum_{k=1}^N V_k^*(X\\otimes Y)V_k\n$$\nfor all $X,Y\\in M_n(\\mathbb{C})$. Here $V_k^*$ is the conjugate transpose, $\\otimes$ is the Kronecker product, and the sum for $N=0$ is zero.",
+      "id": "kraus-family",
+      "lean_fragment": "def ejmHasKrausRepresentation {n m : ℕ} (Phi : ejmMatrixProduct n m) (N : ℕ) : Prop :=\n  ∃ V : Fin N → Matrix (Fin n × Fin n) (Fin m) ℂ,\n    ∀ A B : ejmMatrix n,\n      Phi A B = ∑ k : Fin N,\n        (V k).conjTranspose * (Matrix.kronecker A B) * V k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Choi–Kraus rank is the least nonnegative integer $N$ for which there are matrices",
+      "id": "minimum-kraus-length",
+      "lean_fragment": "noncomputable def ejmChoiKrausRank {n m : ℕ} (Phi : ejmMatrixProduct n m) : ℕ∞ :=\n  sInf {r : ℕ∞ | ∃ N : ℕ, r = (N : ℕ∞) ∧ ejmHasKrausRepresentation Phi N}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A left unit is a matrix $L\\in M_n(\\mathbb{C})$ with $\\Phi(L,Y)=Y$ for every $Y\\in M_n(\\mathbb{C})$.",
+      "id": "left-unit",
+      "lean_fragment": "def ejmIsLeftUnit {n : ℕ} (Phi : ejmMatrixProduct n n) (L : ejmMatrix n) : Prop :=\n  ∀ Y : ejmMatrix n, Phi L Y = Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A two-sided unit is a single matrix $T\\in M_n(\\mathbb{C})$ with $\\Phi(T,Y)=Y$ and $\\Phi(X,T)=X$ for every $X,Y\\in M_n(\\mathbb{C})$. The unit matrices may be arbitrary complex matrices subject to these identities.",
+      "id": "common-unit",
+      "lean_fragment": "def ejmIsLeftUnit {n : ℕ} (Phi : ejmMatrixProduct n n) (L : ejmMatrix n) : Prop :=\n  ∀ Y : ejmMatrix n, Phi L Y = Y\n\ndef ejmIsRightUnit {n : ℕ} (Phi : ejmMatrixProduct n n) (R : ejmMatrix n) : Prop :=\n  ∀ X : ejmMatrix n, Phi X R = X\n\ndef ejmIsUnit {n : ℕ} (Phi : ejmMatrixProduct n n) (T : ejmMatrix n) : Prop :=\n  ejmIsLeftUnit Phi T ∧ ejmIsRightUnit Phi T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Products admitting a left unit.\n2. Products admitting a two-sided unit.\n\nIn each class, prove that every product has Choi–Kraus rank at most $n^3$ and that some product has Choi–Kraus rank exactly $n^3$.",
+      "id": "left-upper-bound",
+      "lean_fragment": "    ((∀ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi →\n        (∃ L : ejmMatrix n, ejmIsLeftUnit Phi L) →\n        ejmChoiKrausRank Phi ≤ ((n ^ 3 : ℕ) : ℕ∞)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Products admitting a left unit.\n2. Products admitting a two-sided unit.\n\nIn each class, prove that every product has Choi–Kraus rank at most $n^3$ and that some product has Choi–Kraus rank exactly $n^3$.",
+      "id": "left-attainment",
+      "lean_fragment": "      (∃ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi ∧\n        (∃ L : ejmMatrix n, ejmIsLeftUnit Phi L) ∧\n        ejmChoiKrausRank Phi = ((n ^ 3 : ℕ) : ℕ∞))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Products admitting a two-sided unit.\n\nIn each class, prove that every product has Choi–Kraus rank at most $n^3$ and that some product has Choi–Kraus rank exactly $n^3$.",
+      "id": "two-sided-upper-bound",
+      "lean_fragment": "    ((∀ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi →\n        (∃ T : ejmMatrix n, ejmIsUnit Phi T) →\n        ejmChoiKrausRank Phi ≤ ((n ^ 3 : ℕ) : ℕ∞)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Products admitting a two-sided unit.\n\nIn each class, prove that every product has Choi–Kraus rank at most $n^3$ and that some product has Choi–Kraus rank exactly $n^3$.",
+      "id": "two-sided-attainment",
+      "lean_fragment": "      (∃ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi ∧\n        (∃ T : ejmMatrix n, ejmIsUnit Phi T) ∧\n        ejmChoiKrausRank Phi = ((n ^ 3 : ℕ) : ℕ∞)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3692ab953aed8aef136cb65ca84cccc03bcdcdeb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the exact maximum as an upper bound and an attainer in each class at every positive dimension. The fixed TrureTuring result supplies both upper bounds and a common-unit attainer that also qualifies for the left-unit class.",
+      "credit": "Eric Evert, Michael T. Jury and Scott McCullough posed both clauses in arXiv:2607.13251v1, §5.3, p. 22. Their Theorem 2.1(iii) gives the general upper bound, and their Example 5.10 provides a weighted Schur product with a common unit. The cited full-dimensional attainment is due to TrureTuring.",
+      "motivation": "Theorem 2.1(iii) bounds Kraus length by n cubed for square products. Question 1 asks whether this bound remains sharp when a left unit or a common two-sided unit is required.",
+      "statement": "For every positive integer $n$, show that the maximum Choi–Kraus rank is $n^3$ in each of these two classes of jointly completely positive complex bilinear products $\\Phi\\colon M_n(\\mathbb{C})\\times M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$.\n\n1. Products admitting a left unit.\n2. Products admitting a two-sided unit.\n\nIn each class, prove that every product has Choi–Kraus rank at most $n^3$ and that some product has Choi–Kraus rank exactly $n^3$.",
+      "title": "Maximum Choi–Kraus rank of jointly completely positive matrix products with units (Evert–Jury–McCullough, Question 1)"
+    },
+    "zh": {
+      "contribution": "冻结命题在每个正维数、对两类乘积分别要求上界和达到上界的乘积。TrureTuring 的固定声明给出两个上界和一个带共同双侧单位元的达到者，此乘积也符合左单位元条件。",
+      "credit": "Eric Evert、Michael T. Jury 与 Scott McCullough 在 arXiv:2607.13251v1 第 5.3 节第 22 页提出两问。论文定理 2.1(iii) 给出一般上界，例 5.10 给出带共同单位元的加权 Schur 乘积。所有正维数的达到性来自所引 TrureTuring 声明。",
+      "motivation": "定理 2.1(iii) 给出同阶方阵情形的 Kraus 长度上界。问题 1 追问要求左单位元或共同双侧单位元后，这一上界在每个正维数是否仍可达到。",
+      "statement": "证明对每个正整数 $n$，以下两类联合完全正的复双线性矩阵乘积 $\\Phi\\colon M_n(\\mathbb{C})\\times M_n(\\mathbb{C})\\to M_n(\\mathbb{C})$ 的最大 Choi–Kraus 秩均为 $n^3$。\n\n1. 存在左单位元的乘积。\n2. 存在双侧单位元的乘积。\n\n对每一类，都需证明任意乘积的 Choi–Kraus 秩至多为 $n^3$，且存在乘积的 Choi–Kraus 秩恰为 $n^3$。",
+      "title": "有单位元的联合完全正矩阵乘积的最大 Choi–Kraus 秩（Evert–Jury–McCullough 问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071128-90E0-EvertJuryMcCulloughMaxChoiKrausRank",
+  "review_scope": {
+    "boundary_cases": "The target includes n = 1 and excludes n = 0. The joint positivity test includes ell = 1. A length-zero Kraus family is empty, and the infimum of no lengths is top outside representable products.",
+    "correspondence": {
+      "conclusion": "The frozen positive claim requires the upper bound n cubed and an exact attaining rank in each of the two classes for every positive dimension.",
+      "correspondence": "The English publication fields are reproduced in the frozen manuscript. The Chinese fields give the same four obligations and the same quantified definitions. The Lean proposition encodes each required upper bound and witness.",
+      "definitions": "The Introduction and §5.3 give the square complex bilinear setting. Equation (2.1), Theorem 2.1(iii) and Remark 2.2 fix amplification, coefficient shape and order, and minimum Kraus length.",
+      "hypotheses": "The size and each tested amplification level range over positive integers. Each amplification tests two independently chosen positive semidefinite inputs. Unit matrices range over all complex matrices of the fixed size.",
+      "reviewer": "site-review-jh677NSdfNtdsCkUXUnvuJcOoAFRS-p4zR3JbX0h3e4",
+      "scope": "Question 1 remains an original open question registration. Remark 4.4 on maximum pairs is a separate question. The paper supplies a bound and a weighted Schur example, and TrureTuring supplies the exact maxima.",
+      "source_statement": "Both sentences of §5.3 Question 1 on p. 22 ask for maxima. The first class admits a left unit and the second admits a common two-sided unit."
+    },
+    "dependencies": "Theorem 2.1(iii) and Remark 2.2 give the finite-length interpretation and general upper bound. The frozen Lean file imports Mathlib. The proof attachment separately imports the fixed TrureTuring declaration.",
+    "domains": "The scalar field is complex, matrix input and output dimensions coincide, and unit testing ranges over the entire matrix space. Kraus lengths are natural numbers embedded in extended naturals.",
+    "nonvacuity": "A common-unit product works in both classes. The fixed upstream result contains an attaining product at each positive size, including scalar multiplication for n = 1.",
+    "preparer": "site-publication-3692ab953aed8aef136cb65ca84cccc03bcdcdeb",
+    "reviewer": "site-review-jh677NSdfNtdsCkUXUnvuJcOoAFRS-p4zR3JbX0h3e4",
+    "source_sha256": "72a31dbe329495d4fd11ce06fd57780f9c7b664be448759a269a5f072cfa2946",
+    "target_digest": "9d928724b3328d375b76bbf26cb7179300e08e5a88e7412ae0bedd76c7931625"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Evert",
+      "Michael T. Jury",
+      "Scott McCullough"
+    ],
+    "locator": "§5.3, Question 1, both clauses, printed p. 22 (PDF p. 22).",
+    "path": "README.md",
+    "prior_credit": "Evert, Jury and McCullough posed both clauses. Their Theorem 2.1(iii) gives the general upper bound, and Example 5.10 gives a weighted Schur product with a two-sided unit. The cited TrureTuring theorem proves sharpness in both classes for every positive dimension by attaining the bound with a two-sided unit.",
+    "revision": "3692ab953aed8aef136cb65ca84cccc03bcdcdeb",
+    "sha256": "72a31dbe329495d4fd11ce06fd57780f9c7b664be448759a269a5f072cfa2946"
+  },
+  "source_digest": "72a31dbe329495d4fd11ce06fd57780f9c7b664be448759a269a5f072cfa2946",
+  "sources": {
+    "README.md": {
+      "sha256": "72a31dbe329495d4fd11ce06fd57780f9c7b664be448759a269a5f072cfa2946"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Definitions follow the TrureTuring formalization of arXiv:2607.13251v1, Question 1.\nopen scoped BigOperators ComplexOrder\n\nabbrev ejmMatrix (n : ℕ) := Matrix (Fin n) (Fin n) ℂ\n\nabbrev ejmMatrixProduct (n m : ℕ) := ejmMatrix n →ₗ[ℂ] ejmMatrix n →ₗ[ℂ] ejmMatrix m\n\ndef ejmBlock {n ell : ℕ} (A : Matrix (Fin ell × Fin n) (Fin ell × Fin n) ℂ)\n    (i j : Fin ell) : ejmMatrix n :=\n  fun a b => A (i, a) (j, b)\n\ndef ejmJointAmplification {n m ell : ℕ} (Phi : ejmMatrixProduct n m)\n    (A B : Matrix (Fin ell × Fin n) (Fin ell × Fin n) ℂ) :\n    Matrix ((Fin ell × Fin ell) × Fin m) ((Fin ell × Fin ell) × Fin m) ℂ :=\n  fun x y => Phi (ejmBlock A x.1.1 y.1.1) (ejmBlock B x.1.2 y.1.2) x.2 y.2\n\ndef ejmIsJointlyCompletelyPositive {n m : ℕ} (Phi : ejmMatrixProduct n m) : Prop :=\n  ∀ ell : ℕ, 1 ≤ ell →\n    ∀ A B : Matrix (Fin ell × Fin n) (Fin ell × Fin n) ℂ,\n      A.PosSemidef → B.PosSemidef → (ejmJointAmplification Phi A B).PosSemidef\n\ndef ejmHasKrausRepresentation {n m : ℕ} (Phi : ejmMatrixProduct n m) (N : ℕ) : Prop :=\n  ∃ V : Fin N → Matrix (Fin n × Fin n) (Fin m) ℂ,\n    ∀ A B : ejmMatrix n,\n      Phi A B = ∑ k : Fin N,\n        (V k).conjTranspose * (Matrix.kronecker A B) * V k\n\nnoncomputable def ejmChoiKrausRank {n m : ℕ} (Phi : ejmMatrixProduct n m) : ℕ∞ :=\n  sInf {r : ℕ∞ | ∃ N : ℕ, r = (N : ℕ∞) ∧ ejmHasKrausRepresentation Phi N}\n\ndef ejmIsLeftUnit {n : ℕ} (Phi : ejmMatrixProduct n n) (L : ejmMatrix n) : Prop :=\n  ∀ Y : ejmMatrix n, Phi L Y = Y\n\ndef ejmIsRightUnit {n : ℕ} (Phi : ejmMatrixProduct n n) (R : ejmMatrix n) : Prop :=\n  ∀ X : ejmMatrix n, Phi X R = X\n\ndef ejmIsUnit {n : ℕ} (Phi : ejmMatrixProduct n n) (T : ejmMatrix n) : Prop :=\n  ejmIsLeftUnit Phi T ∧ ejmIsRightUnit Phi T\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    ((∀ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi →\n        (∃ L : ejmMatrix n, ejmIsLeftUnit Phi L) →\n        ejmChoiKrausRank Phi ≤ ((n ^ 3 : ℕ) : ℕ∞)) ∧\n      (∃ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi ∧\n        (∃ L : ejmMatrix n, ejmIsLeftUnit Phi L) ∧\n        ejmChoiKrausRank Phi = ((n ^ 3 : ℕ) : ℕ∞))) ∧\n    ((∀ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi →\n        (∃ T : ejmMatrix n, ejmIsUnit Phi T) →\n        ejmChoiKrausRank Phi ≤ ((n ^ 3 : ℕ) : ℕ∞)) ∧\n      (∃ Phi : ejmMatrixProduct n n, ejmIsJointlyCompletelyPositive Phi ∧\n        (∃ T : ejmMatrix n, ejmIsUnit Phi T) ∧\n        ejmChoiKrausRank Phi = ((n ^ 3 : ℕ) : ℕ∞)))\n",
+    "state": "preparing",
+    "target_digest": "9d928724b3328d375b76bbf26cb7179300e08e5a88e7412ae0bedd76c7931625"
+  },
+  "target_id": "proposition"
+}
